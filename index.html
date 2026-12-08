@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Журнал оцінок: Класрум → Word</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2eee5;--card:#fffdf8;--ink:#1c2430;--mut:#6a6f78;--ac:#1b4f72;--acx:#fff;--ac2:#c8553d;--bd:#ddd5c4;--soft:#ece6d8;--ok:#2d7a3e;--er:#b3261e;--grid:rgba(27,79,114,.09)}
+@media (prefers-color-scheme:dark){:root{--bg:#14181d;--card:#1c2229;--ink:#e8e6df;--mut:#98a0aa;--ac:#7fb8e0;--acx:#10151a;--ac2:#e58a72;--bd:#313a44;--soft:#252d36;--ok:#6fcf86;--er:#f08a82;--grid:rgba(127,184,224,.08)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+header{padding:34px 20px 28px;border-bottom:1px solid var(--bd);background-color:var(--card);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+header div{max-width:1280px;margin:0 auto}
+h1{font:900 clamp(1.5rem,3.4vw,2.2rem)/1.15 Merriweather,Georgia,serif;margin:0 0 8px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--ac2)}
+.sub{margin:0;color:var(--mut);max-width:640px}
+.wrap{max-width:1280px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:22px;align-items:start}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px 16px 12px;margin-bottom:14px;box-shadow:0 1px 0 var(--bd)}
+.card h2{display:flex;align-items:center;gap:10px;font:700 1rem Merriweather,Georgia,serif;margin:0 0 12px}
+.n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ac);color:var(--acx);font:600 .8rem Inter;display:grid;place-items:center}
+label{display:block;margin:7px 0;cursor:pointer}
+.f{display:block;font-size:.8rem;color:var(--mut);margin:10px 0 3px;font-weight:500}
+input[type=text],select{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=checkbox]{accent-color:var(--ac);margin-right:8px;width:16px;height:16px;vertical-align:-3px}
+input[type=text]:focus,select:focus,[contenteditable]:focus{outline:2px solid var(--ac);outline-offset:1px}
+#drop{border:2px dashed var(--bd);border-radius:10px;padding:22px 14px;text-align:center;color:var(--mut);cursor:pointer;transition:.15s;background:var(--bg)}
+#drop b{display:block;color:var(--ink);font-size:1rem;margin-bottom:2px}
+#drop:hover,#drop.on{border-color:var(--ac);background:var(--soft)}
+#info{margin-top:10px;font-size:.9rem}
+.ok{color:var(--ok)}.er{color:var(--er)}.hint{color:var(--mut);font-size:.82rem}
+.seg{display:grid;gap:8px}
+.seg label{margin:0;border:1px solid var(--bd);border-radius:10px;padding:9px 12px;background:var(--bg);display:flex;gap:10px;align-items:center}
+.seg input{position:absolute;opacity:0}
+.seg label:has(input:checked){border-color:var(--ac);background:var(--soft);box-shadow:inset 3px 0 0 var(--ac)}
+.seg label:focus-within{outline:2px solid var(--ac)}
+.seg b{display:block;font-weight:600;font-size:.92rem}.seg small{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;border:1px solid var(--bd);border-radius:99px;padding:5px 12px;background:var(--bg);font-size:.88rem}
+.chips label:has(input:checked){background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.chips input{display:none}
+.ud{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:5px 0;font-size:.82rem;cursor:default}
+.ud span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ud input{border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--ink);padding:3px 6px;font:inherit}
+.right{position:sticky;top:12px}
+@media(max-width:980px){.right{position:static}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+button{border:1px solid var(--ac);background:var(--card);color:var(--ac);border-radius:9px;padding:10px 16px;font:600 .9rem Inter;cursor:pointer;transition:.12s}
+button.p{background:var(--ac);color:var(--acx)}
+button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 3px 0 var(--bd)}
+button:disabled{opacity:.4;cursor:default}
+button.l{border:0;background:none;padding:2px 6px;text-decoration:underline;font-weight:500}
+.paper{max-height:calc(100vh - 130px);min-height:260px;overflow:auto;background:#fff;color:#111;border:1px solid var(--bd);border-radius:6px;padding:22px 24px;font:13px/1.35 "Times New Roman",serif;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.paper h3{font-size:1.3rem;margin:0 0 8px;font-family:"Times New Roman",serif}
+.paper h4{font-size:1.02rem;margin:16px 0 4px;font-family:"Times New Roman",serif}
+.tw{overflow-x:auto}.paper table{border-collapse:collapse;width:100%}
+.paper td,.paper th{border:1px solid #888;padding:2px 6px;text-align:left}
+.paper th{background:#e7e6e6}.paper .c{text-align:center}.paper .b{font-weight:bold}
+.paper .ft td{background:#f3f3f3;font-weight:bold}
+.paper [contenteditable]{cursor:text}.paper [contenteditable]:hover{background:#fff6d6}
+.paper .ed{background:#e6f1fb}
+.paper .hint,.paper .sg{color:#555}.paper .sg{margin-top:22px}
+@media print{
+  body{background:#fff}header,.left,.bar,.noprint{display:none!important}
+  .wrap{display:block;padding:0}.right{position:static}
+  .paper{max-height:none;overflow:visible;border:0;box-shadow:none;padding:0}
+  .paper [contenteditable]{background:none!important}
+  .paper h4,.paper tr{break-inside:avoid}.paper h4{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Журнал оцінок: <em>Класрум → Word</em></h1>
+<p class="sub">Завантажте CSV з Класруму, оберіть вигляд, відредагуйте за потреби й отримайте Word, Excel або PDF для переносу в паперовий журнал. Дані обробляються лише у вашому браузері.</p>
+</div></header>
+
+<div class="wrap">
+<div class="left">
+
+<section class="card">
+<h2><span class="n">1</span>Файл CSV</h2>
+<div id="drop"><b>Перетягніть CSV сюди</b>або натисніть, щоб обрати</div>
+<input id="file" type="file" accept=".csv,text/csv" hidden>
+<div id="info"></div>
+<p class="hint">Класрум → Оцінки → ⚙ → Завантажити всі оцінки як CSV.</p>
+</section>
+
+<section class="card">
+<h2><span class="n">2</span>Вигляд</h2>
+<div class="seg">
+<label><input type="radio" name="group" value="student" checked><span><b>За студентами</b><small>таблиця «дата · тема · оцінка» на кожного</small></span></label>
+<label><input type="radio" name="group" value="topic"><span><b>За темами</b><small>таблиця «студент · оцінка» на кожне заняття</small></span></label>
+<label><input type="radio" name="group" value="matrix"><span><b>Матриця</b><small>студенти × дати, альбомна, як сторінка журналу</small></span></label>
+<label><input type="radio" name="group" value="debt"><span><b>Борги ЛР / ПР</b><small>допуск до заліку: що кожен студент ще не здав</small></span></label>
+</div>
+<span class="f">Що включити</span>
+<div class="chips">
+<label><input type="checkbox" id="tLec" checked>Лекції</label>
+<label><input type="checkbox" id="tLab" checked>ЛР / ПР</label>
+<label><input type="checkbox" id="tOth" checked>Інші</label>
+<label><input type="checkbox" id="undated" checked>Без дати</label>
+</div>
+<span class="f">Матриця: колонок дат на таблицю</span>
+<select id="split"><option value="0">Усі в одній</option><option value="12">12</option><option value="16" selected>16</option><option value="20">20</option></select>
+<span class="f">Розмір шрифту</span>
+<select id="fs"><option value="18">9 pt</option><option value="20" selected>10 pt</option><option value="22">11 pt</option><option value="24">12 pt</option></select>
+</section>
+
+<section class="card">
+<h2><span class="n">3</span>Параметри</h2>
+<label><input type="checkbox" id="summary" checked>Підсумки: кількість оцінок і середня</label>
+<label><input type="checkbox" id="shortn">Короткі назви: «ЛР №5» замість повної</label>
+<label><input type="checkbox" id="merge">Об’єднати «(2п)» з основною темою</label>
+<label><input type="checkbox" id="showDate" checked>Колонка «Дата» в таблицях</label>
+<label><input type="checkbox" id="pb">Студент з нової сторінки (за студентами)</label>
+<label><input type="checkbox" id="showEmpty" checked>Студенти без оцінок — списком в кінці</label>
+<label><input type="checkbox" id="onlyDebt">Борги: лише студенти з боргами</label>
+<span class="f">Борги: вважати боргом</span>
+<select id="minG"><option value="0">лише відсутню оцінку</option><option value="3">відсутню або нижче 3</option><option value="4">відсутню або нижче 4</option></select>
+<label style="margin-top:10px"><input type="checkbox" id="swap" checked>Перший стовпець CSV — ім’я (як у Класрумі)</label>
+</section>
+
+<section class="card">
+<h2><span class="n">4</span>Оформлення</h2>
+<span class="f">Заголовок</span><input id="title" type="text">
+<span class="f">Колонтитул (дисципліна, група)</span><input id="footer" type="text" placeholder="Напр.: Комп’ютерна схемотехніка, КІ-24">
+<label style="margin-top:12px"><input type="checkbox" id="sign">Рядок підпису і дата формування</label>
+<span class="f">ПІБ у підписі</span><input id="pib" type="text" placeholder="Прізвище І. П.">
+</section>
+
+<section class="card" id="udsec" hidden>
+<h2><span class="n">+</span>Дати без терміну здачі</h2>
+<p class="hint">У CSV є лише термін здачі, дати видачі немає. Вкажіть дату вручну, вона запам’ятається в цьому браузері.</p>
+<div id="ud"></div>
+</section>
+
+</div>
+
+<div class="right">
+<div class="bar">
+<button class="p" id="bWord" disabled>Word (.docx)</button>
+<button id="bXls" disabled>Excel</button>
+<button id="bPdf" disabled>Друк / PDF</button>
+<span id="msg" class="hint"></span>
+</div>
+<div class="bar noprint" style="margin-top:-2px"><span class="hint" id="edinfo">Клітинки в перегляді можна правити: оцінки та назви тем.</span><button class="l" id="reset" hidden>скинути правки</button></div>
+<div id="pv" class="paper"><p class="hint">Перегляд з’явиться після завантаження CSV.</p></div>
+</div>
+</div>
+<style id="pg"></style>
+
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let DATA=null,ED={g:{},n:{}};
+const MON={'січ.':1,'лют.':2,'бер.':3,'квіт.':4,'трав.':5,'черв.':6,'лип.':7,'серп.':8,'вер.':9,'жовт.':10,'лист.':11,'груд.':12};
+const grp=()=>document.querySelector('[name=group]:checked').value;
+const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:null};
+const f2=x=>(Math.round(x*100)/100).toString().replace('.',',');
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const txt=c=>c&&typeof c==='object'?c.t:c;
+
+function parseCSV(t){
+  const rows=[];let r=[],c='',q=false;
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+    else if(ch==='"')q=true;
+    else if(ch===','){r.push(c);c=''}
+    else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);rows.push(r);r=[];c=''}
+    else c+=ch}
+  if(c!==''||r.length){r.push(c);rows.push(r)}
+  return rows.filter(x=>x.length>1);
+}
+function pDate(s){
+  s=(s||'').replace(/[\u202f\u00a0]/g,' ').trim();if(!s)return null;
+  const a=s.split(/\s+/);const m=MON[a[1]];if(!m)return null;
+  return new Date(+a[2]||2026,m-1,+a[0]);
+}
+const fmt=d=>d?String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear():'без дати';
+const fmtS=d=>d?String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0'):'—';
+function kind(t){t=t.trim();if(/^лекц/i.test(t))return'lec';if(/^(лр|пр|лаб|практ)/i.test(t))return'lab';return'oth'}
+function short(t){let m=t.match(/^ЛР\s*№?\s*(\d+)/i);if(m)return'ЛР'+m[1];m=t.match(/^ПР\s*№?\s*(\d+)/i);if(m)return'ПР'+m[1];if(kind(t)==='lec')return'Лк';return'Ін'}
+
+function load(text){
+  const rows=parseCSV(text.replace(/^\uFEFF/,''));
+  const di=rows.findIndex(r=>r[0].trim()==='Дата');
+  if(di<1)throw new Error('Не знайдено рядок «Дата». Це точно CSV з Класруму?');
+  const hdr=rows[0];
+  const first=rows[di+1]&&rows[di+1][0].trim()==='Бали'?di+2:di+1;
+  const items=[];
+  for(let c=3;c<hdr.length;c++)items.push({topic:hdr[c].trim(),date:pDate(rows[di][c]),idx:c});
+  const students=rows.slice(first).filter(r=>r[0].trim()||r[1].trim()).map(r=>({a:r[0].trim(),b:r[1].trim(),g:r}));
+  return{items,students};
+}
+
+function label(it){
+  if(ED.n[it.idx])return ED.n[it.idx];
+  const t=it.topic;
+  if($('shortn').checked){const m=t.match(/^(ЛР|ПР)\s*№?\s*(\d+)[^(]*(\(2п\))?\s*$/i);if(m)return`${m[1].toUpperCase()} №${m[2]}${m[3]?' (2п)':''}`}
+  return t;
+}
+const base=t=>t.replace(/\s*\(2п\)\s*$/,'').trim();
+
+function build(){
+  const swap=$('swap').checked;
+  const ok=it=>{const k=kind(it.topic);
+    if(k==='lec'&&!$('tLec').checked)return false;
+    if(k==='lab'&&!$('tLab').checked)return false;
+    if(k==='oth'&&!$('tOth').checked)return false;
+    if(!it.date&&!$('undated').checked)return false;return true};
+  const items=DATA.items.filter(ok);
+  items.sort((x,y)=>(x.date?0:1)-(y.date?0:1)||(x.date&&y.date?x.date-y.date:0)||x.idx-y.idx);
+  const raw=(si,it)=>{
+    const k=si+'|'+it.idx;if(k in ED.g)return ED.g[k];
+    const v=(DATA.students[si].g[it.idx]||'').trim();if(!v)return'';
+    const n=num(v);return n===null?v:f2(n);
+  };
+  const studs=DATA.students.map((s,si)=>({si,n:swap?`${s.b} ${s.a}`:`${s.a} ${s.b}`})).sort((x,y)=>x.n.localeCompare(y.n,'uk'));
+  const rowsFor=st=>{
+    let list=items.map(it=>({it,v:raw(st.si,it)})).filter(x=>x.v).map(x=>({it:x.it,v:x.v,lab:label(x.it),nums:num(x.v)===null?[]:[num(x.v)],ref:st.si+'|'+x.it.idx}));
+    if($('merge').checked){
+      const map=new Map(),out=[];
+      for(const x of list){const key=fmt(x.it.date)+'|'+base(x.lab);
+        if(map.has(key)){const m=map.get(key);m.v+=' / '+x.v;m.nums.push(...x.nums);m.ref=null}
+        else{const n={...x,lab:base(x.lab),nums:[...x.nums]};map.set(key,n);out.push(n)}}
+      list=out;
+    }
+    return list;
+  };
+  return{items,studs,rowsFor,raw};
+}
+function debts(B){
+  const L=DATA.items.filter(it=>kind(it.topic)==='lab'),min=+$('minG').value;
+  const key=it=>{const m=it.topic.match(/^(ЛР|ПР)\s*№?\s*(\d+)/i);return m?{k:m[1].toUpperCase()+m[2],n:m[1].toUpperCase()+' №'+m[2],o:(m[1].toUpperCase()==='ЛР'?0:1)*1000+ +m[2]}:{k:base(it.topic),n:base(it.topic),o:5000}};
+  const G=new Map();
+  for(const it of L){const k=key(it);if(!G.has(k.k))G.set(k.k,{...k,idxs:[]});G.get(k.k).idxs.push(it)}
+  const all=[...G.values()].sort((a,b)=>a.o-b.o||a.n.localeCompare(b.n,'uk'));
+  const used=all.filter(g=>B.studs.some(st=>g.idxs.some(it=>B.raw(st.si,it)))),unused=all.filter(g=>!used.includes(g));
+  const rows=B.studs.map(st=>{
+    const miss=used.filter(g=>!g.idxs.some(it=>{const v=B.raw(st.si,it);if(!v)return false;const x=num(v);return !(min&&x!==null&&x<min)}));
+    return{n:st.n,done:used.length-miss.length,total:used.length,miss:miss.map(g=>g.n)};
+  });
+  return{used,unused,rows};
+}
+const avg=a=>a.length?f2(a.reduce((x,y)=>x+y,0)/a.length):'—';
+const gcell=r=>({t:r.v,ref:r.ref,ed:r.ref&&(r.ref in ED.g)});
+
+function model(){
+  const B=build(),g=grp(),showDate=$('showDate').checked,sm=$('summary').checked;
+  const total=g==='matrix'?15000:9626;
+  const M={g,title:$('title').value||'Оцінки',blocks:[],empty:[],nGrades:0,legend:'',
+    footer:$('footer').value.trim(),sign:$('sign').checked?{pib:$('pib').value.trim(),date:fmt(new Date())}:null};
+  if(g==='student'){
+    const W=showDate?[1400,total-2400,1000]:[total-1000,1000];
+    let first=true;
+    for(const st of B.studs){
+      const rows=B.rowsFor(st);if(!rows.length)continue;M.nGrades+=rows.length;
+      const nums=rows.flatMap(r=>r.nums);
+      M.blocks.push({h:st.n,pb:$('pb').checked&&!first,w:W,boldFrom:W.length-1,
+        head:showDate?['Дата','Тема','Оцінка']:['Тема','Оцінка'],al:showDate?'llc':'lc',
+        rows:rows.map(r=>{const t={t:r.lab,tk:r.it.idx,ed:r.it.idx in ED.n};return showDate?[fmt(r.it.date),t,gcell(r)]:[t,gcell(r)]}),
+        foot:sm?[showDate?['','Оцінок: '+rows.length+(nums.length<rows.length?' (числових '+nums.length+')':'')+'. Середня',avg(nums)]:['Оцінок: '+rows.length+'. Середня',avg(nums)]]:null});
+      first=false;
+    }
+  }else if(g==='topic'){
+    const W=[600,total-1600,1000];
+    let its=B.items;
+    const mg=$('merge').checked;
+    if(mg){const seen=new Set();its=its.filter(it=>{const k=fmt(it.date)+'|'+base(label(it));if(seen.has(k))return false;seen.add(k);return true})}
+    for(const it of its){
+      const grpI=mg?B.items.filter(x=>fmt(x.date)===fmt(it.date)&&base(label(x))===base(label(it))):[it];
+      const sg=B.studs.map(st=>{
+        const vs=grpI.map(x=>B.raw(st.si,x)).filter(Boolean);
+        return{n:st.n,v:vs.join(' / '),nums:vs.map(num).filter(x=>x!==null),ref:grpI.length===1?st.si+'|'+it.idx:null};
+      }).filter(x=>x.v);
+      if(!sg.length)continue;M.nGrades+=sg.length;
+      const nums=sg.flatMap(x=>x.nums);
+      M.blocks.push({h:(showDate?fmt(it.date)+' — ':'')+(mg?base(label(it)):label(it)),hk:mg?null:it.idx,hpre:showDate?fmt(it.date)+' — ':'',
+        w:W,boldFrom:2,head:['№','Студент','Оцінка'],al:'clc',
+        rows:sg.map((x,i)=>[i+1,x.n,{t:x.v,ref:x.ref,ed:x.ref&&(x.ref in ED.g)}]),
+        foot:sm?[['','Оцінок: '+sg.length+'. Середня',avg(nums)]]:null});
+    }
+  }else if(g==='debt'){
+    const D=debts(B);let rows=D.rows;const nAll=rows.length;
+    const bad=rows.filter(r=>r.miss.length).length;
+    if($('onlyDebt').checked)rows=rows.filter(r=>r.miss.length);
+    M.nGrades=rows.length;
+    const W=[550,2700,900,total-550-2700-900-1500,1500];
+    M.blocks.push({h:null,w:W,boldFrom:4,head:['№','Студент','Здано','Борги (не здано)','Висновок'],al:'clclc',
+      rows:rows.map((r,i)=>[i+1,r.n,r.done+'/'+r.total,r.miss.length?r.miss.join(', '):'—',r.miss.length?'Борг: '+r.miss.length:'Допуск']),
+      foot:sm?[['','','','Студентів з боргами',bad+' з '+nAll]]:null});
+    M.legend='Враховано ЛР/ПР ('+D.used.length+'): '+D.used.map(g=>g.n).join(', ')+'. Робота та її версія «(2п)» вважаються однією. '+
+      ($('minG').value!=='0'?'Борг — немає оцінки або вона нижче '+$('minG').value+'. ':'Борг — немає оцінки. ')+
+      (D.unused.length?'Не враховано, бо ще ні в кого немає оцінки: '+D.unused.map(g=>g.n).join(', ')+'.':'');
+    if(!rows.length)M.nGrades=0;
+  }else{
+    const its=B.items.filter(it=>B.studs.some(st=>B.raw(st.si,it)));
+    const P=+$('split').value||its.length||1;
+    const nameW=2600,nW=420,xW=sm?1500:0;
+    const cw=Math.max(520,Math.floor((total-nameW-nW-xW)/Math.min(P,Math.max(its.length,1))));
+    const sz=Math.min(+$('fs').value,P>20?14:16);
+    const parts=[];for(let i=0;i<its.length;i+=P)parts.push(its.slice(i,i+P));
+    parts.forEach((part,pi)=>{
+      const lastP=pi===parts.length-1;
+      const head=['№','Студент',...part.map(it=>fmtS(it.date))],head2=['','',...part.map(it=>short(it.topic))];
+      let w=[nW,nameW,...part.map(()=>cw)],al='cl'+'c'.repeat(part.length);
+      if(sm&&lastP){head.push('К-сть','Сер.');head2.push('','');w.push(xW/2,xW/2);al+='cc'}
+      M.blocks.push({h:parts.length>1?`Частина ${pi+1} з ${parts.length}`:null,pb:pi>0,w,boldFrom:2,sz,head,head2,al,
+        rows:B.studs.map((st,i)=>{
+          const row=[i+1,st.n];
+          part.forEach(it=>{const v=B.raw(st.si,it);if(pi===0||true)row.push({t:v,ref:v||(st.si+'|'+it.idx in ED.g)?st.si+'|'+it.idx:null,ed:(st.si+'|'+it.idx) in ED.g})});
+          if(sm&&lastP){const all=its.map(it=>B.raw(st.si,it)).filter(Boolean);const ns=all.map(num).filter(x=>x!==null);row.push(String(all.length),avg(ns))}
+          return row;
+        })});
+    });
+    M.nGrades=B.studs.reduce((a,st)=>a+its.filter(it=>B.raw(st.si,it)).length,0);
+    M.legend='Лк — лекція, ЛРn — лабораторна робота, Ін — інше. Дата без року (дд.мм). Порожньо — оцінки немає.';
+  }
+  if($('showEmpty').checked&&g!=='matrix'&&g!=='debt')
+    M.empty=B.studs.filter(st=>!B.items.some(it=>B.raw(st.si,it))).map(s=>s.n);
+  return M;
+}
+
+function makeDoc(){
+  const D=docx,M=model(),fs=+$('fs').value,landscape=M.g==='matrix';
+  if(!M.nGrades)throw new Error('За обраними фільтрами немає жодної оцінки.');
+  const bd={style:D.BorderStyle.SINGLE,size:4,color:'888888'},bds={top:bd,bottom:bd,left:bd,right:bd};
+  const cell=(t,w,o={})=>new D.TableCell({width:{size:w,type:D.WidthType.DXA},borders:bds,
+    shading:o.fill?{type:D.ShadingType.CLEAR,fill:o.fill,color:'auto'}:undefined,
+    margins:{top:30,bottom:30,left:70,right:70},
+    children:[new D.Paragraph({alignment:o.c?D.AlignmentType.CENTER:D.AlignmentType.LEFT,
+      children:[new D.TextRun({text:String(txt(t)??''),bold:!!o.b,size:o.sz||fs})]})]});
+  const ch=[new D.Paragraph({heading:D.HeadingLevel.HEADING_1,children:[new D.TextRun(M.title)]})];
+  for(const b of M.blocks){
+    if(b.h)ch.push(new D.Paragraph({heading:D.HeadingLevel.HEADING_2,keepNext:true,pageBreakBefore:!!b.pb,children:[new D.TextRun(b.h)]}));
+    else if(b.pb)ch.push(new D.Paragraph({pageBreakBefore:true,children:[]}));
+    const hr=h=>new D.TableRow({cantSplit:true,tableHeader:true,children:h.map((t,i)=>cell(t,b.w[i],{fill:'E7E6E6',b:1,c:b.al[i]==='c',sz:b.sz}))});
+    const tr=[hr(b.head)];if(b.head2)tr.push(hr(b.head2));
+    for(const r of b.rows)tr.push(new D.TableRow({cantSplit:true,children:r.map((t,i)=>cell(t,b.w[i],{c:b.al[i]==='c',b:i>=b.boldFrom,sz:b.sz}))}));
+    for(const f of (b.foot||[])){
+      // підсумковий рядок: об'єднуємо всі клітинки крім останньої
+      const k=f.length,span=b.w.slice(0,k-1).reduce((x,y)=>x+y,0);
+      tr.push(new D.TableRow({cantSplit:true,children:[
+        new D.TableCell({columnSpan:k-1,width:{size:span,type:D.WidthType.DXA},borders:bds,shading:{type:D.ShadingType.CLEAR,fill:'F2F2F2',color:'auto'},margins:{top:30,bottom:30,left:70,right:70},
+          children:[new D.Paragraph({alignment:D.AlignmentType.RIGHT,children:[new D.TextRun({text:String(f[k-2]),bold:true,size:b.sz||fs})]})]}),
+        cell(f[k-1],b.w[b.w.length-1],{fill:'F2F2F2',b:1,c:1,sz:b.sz})]}));
+    }
+    ch.push(new D.Table({width:{size:b.w.reduce((x,y)=>x+y,0),type:D.WidthType.DXA},columnWidths:b.w,rows:tr}));
+  }
+  if(M.legend)ch.push(new D.Paragraph({spacing:{before:120},children:[new D.TextRun({text:M.legend,size:16,italics:true})]}));
+  if(M.empty.length){
+    ch.push(new D.Paragraph({heading:D.HeadingLevel.HEADING_2,keepNext:true,children:[new D.TextRun('Без виставлених оцінок')]}));
+    ch.push(new D.Paragraph({children:[new D.TextRun({text:M.empty.join(', '),size:fs})]}));
+  }
+  if(M.sign){
+    ch.push(new D.Paragraph({spacing:{before:480},keepNext:true,children:[new D.TextRun({text:'Викладач: ______________________  '+M.sign.pib,size:fs})]}));
+    ch.push(new D.Paragraph({spacing:{before:120},children:[new D.TextRun({text:'Дата формування: '+M.sign.date,size:fs})]}));
+  }
+  const pg=landscape?{size:{width:11906,height:16838,orientation:D.PageOrientation.LANDSCAPE},margin:{top:850,bottom:850,left:850,right:850}}
+    :{size:{width:11906,height:16838},margin:{top:1134,bottom:1134,left:1134,right:1134}};
+  return new D.Document({
+    styles:{default:{document:{run:{font:'Times New Roman',size:fs}}},paragraphStyles:[
+      {id:'Heading1',name:'Heading 1',basedOn:'Normal',next:'Normal',quickFormat:true,run:{font:'Times New Roman',size:30,bold:true},paragraph:{spacing:{before:0,after:120},keepNext:true,outlineLevel:0}},
+      {id:'Heading2',name:'Heading 2',basedOn:'Normal',next:'Normal',quickFormat:true,run:{font:'Times New Roman',size:24,bold:true},paragraph:{spacing:{before:240,after:80},keepNext:true,outlineLevel:1}}]},
+    sections:[{properties:{page:pg},
+      footers:{default:new D.Footer({children:[new D.Paragraph({alignment:D.AlignmentType.CENTER,children:[
+        new D.TextRun({text:M.footer?M.footer+'   ·   ':'',size:18}),new D.TextRun({children:['Стор. ',D.PageNumber.CURRENT],size:18})]})]})},
+      children:ch}]});
+}
+
+function fileName(ext){return($('title').value||'Оцінки').replace(/[\\/:*?"<>|]+/g,'_')+'.'+ext}
+function say(t,c){const m=$('msg');m.className=c||'hint';m.textContent=t}
+async function toWord(){
+  say('Створюю…');
+  try{
+    const blob=await docx.Packer.toBlob(makeDoc());
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fileName('docx');
+    document.body.appendChild(a);a.click();a.remove();say('Word-файл завантажено.','ok');
+  }catch(e){say(e.message,'er')}
+}
+function toXls(){
+  try{
+    if(!window.XLSX)throw new Error('Бібліотека Excel не завантажилась (потрібен інтернет).');
+    const B=build();
+    const its=B.items.filter(it=>B.studs.some(st=>B.raw(st.si,it)));
+    if(!its.length)throw new Error('За обраними фільтрами немає жодної оцінки.');
+    const X=XLSX.utils,n=its.length;
+    const aoa=[['№','Студент',...its.map(it=>fmtS(it.date)+' '+short(it.topic))]];
+    B.studs.forEach((st,i)=>aoa.push([i+1,st.n,...its.map(it=>{const v=B.raw(st.si,it);if(v==='')return null;const x=num(v);return x===null?v:x})]));
+    const ws=X.aoa_to_sheet(aoa);
+    ws[X.encode_cell({r:0,c:n+2})]={t:'s',v:'К-сть'};ws[X.encode_cell({r:0,c:n+3})]={t:'s',v:'Сер.'};
+    const last=X.encode_col(n+1);
+    B.studs.forEach((st,i)=>{const r=i+2,rng=`C${r}:${last}${r}`;
+      ws[X.encode_cell({r:i+1,c:n+2})]={t:'n',f:`COUNT(${rng})`};
+      ws[X.encode_cell({r:i+1,c:n+3})]={t:'n',f:`IFERROR(ROUND(AVERAGE(${rng}),2),"")`}});
+    ws['!ref']=X.encode_range({s:{r:0,c:0},e:{r:B.studs.length,c:n+3}});
+    ws['!cols']=[{wch:4},{wch:28},...its.map(()=>({wch:9})),{wch:7},{wch:7}];
+    ws['!freeze']={xSplit:2,ySplit:1};
+    const long=[['Студент','Дата','Тема','Оцінка']];
+    B.studs.forEach(st=>its.forEach(it=>{const v=B.raw(st.si,it);if(v!==''){const x=num(v);long.push([st.n,fmt(it.date),label(it),x===null?v:x])}}));
+    const w2=X.aoa_to_sheet(long);w2['!cols']=[{wch:28},{wch:12},{wch:60},{wch:8}];
+    const wb=X.book_new();X.book_append_sheet(wb,ws,'Матриця');X.book_append_sheet(wb,w2,'Список');
+    const DB=debts(B);const w3=X.aoa_to_sheet([['№','Студент','Здано','Усього','Борги'],...DB.rows.map((r,i)=>[i+1,r.n,r.done,r.total,r.miss.join(', ')])]);
+    w3['!cols']=[{wch:4},{wch:28},{wch:8},{wch:8},{wch:60}];X.book_append_sheet(wb,w3,'Борги');
+    XLSX.writeFile(wb,fileName('xlsx'));say('Excel-файл завантажено.','ok');
+  }catch(e){say(e.message,'er')}
+}
+function toPdf(){
+  $('pg').textContent=`@page{size:A4 ${grp()==='matrix'?'landscape':'portrait'};margin:12mm}`;
+  window.print();
+}
+
+function preview(){
+  const box=$('pv');if(!DATA){box.innerHTML='';return}
+  const M=model();
+  $('pg').textContent=`@page{size:A4 ${M.g==='matrix'?'landscape':'portrait'};margin:12mm}`;
+  const ne=Object.keys(ED.g).length+Object.keys(ED.n).length;
+  $('reset').hidden=!ne;$('edinfo').textContent=ne?`Правок: ${ne}`:'Клітинки в перегляді можна правити: оцінки (порожньо — прибрати) та назви тем.';
+  if(!M.nGrades){box.innerHTML='<p class="er">За обраними фільтрами немає жодної оцінки.</p>';return}
+  let h=`<h3>${esc(M.title)}</h3>`;
+  for(const b of M.blocks){
+    if(b.h)h+=`<h4${b.hk!=null?` contenteditable="true" spellcheck="false" data-tk="${b.hk}" data-pre="${esc(b.hpre||'')}"`:''}>${esc(b.h)}</h4>`;
+    const cellH=(c,i,th)=>{
+      const o=c&&typeof c==='object'?c:{t:c};
+      const cl=(b.al[i]==='c'?'c':'')+(!th&&i>=b.boldFrom?' b':'')+(o.ed?' ed':'');
+      const ce=!th&&(o.ref||o.tk!=null);
+      return`<${th?'th':'td'} class="${cl}"${ce?` contenteditable="true" spellcheck="false"${o.ref?` data-ref="${o.ref}"`:` data-tk="${o.tk}"`}`:''}>${esc(o.t??'')}</${th?'th':'td'}>`;
+    };
+    const tr=(r,th)=>'<tr>'+r.map((c,i)=>cellH(c,i,th)).join('')+'</tr>';
+    const foot=(b.foot||[]).map(f=>`<tr class="ft"><td colspan="${f.length-1}" style="text-align:right">${esc(f[f.length-2])}</td><td class="c">${esc(f[f.length-1])}</td></tr>`).join('');
+    h+='<div class="tw"><table>'+tr(b.head,1)+(b.head2?tr(b.head2,1):'')+b.rows.map(r=>tr(r)).join('')+foot+'</table></div>';
+  }
+  if(M.legend)h+=`<p class="hint">${esc(M.legend)}</p>`;
+  if(M.empty.length)h+=`<h4>Без виставлених оцінок</h4><p>${esc(M.empty.join(', '))}</p>`;
+  if(M.sign)h+=`<p class="sg">Викладач: ______________________ ${esc(M.sign.pib)}<br>Дата формування: ${esc(M.sign.date)}</p>`;
+  if(M.footer)h+=`<p class="hint" style="text-align:center;margin-top:24px">${esc(M.footer)}</p>`;
+  box.innerHTML=h;
+}
+let pt;const refresh=()=>{clearTimeout(pt);pt=setTimeout(preview,120)};
+
+/* правки в перегляді */
+$('pv').addEventListener('focusout',e=>{
+  const el=e.target;if(!el.isContentEditable)return;
+  const v=el.textContent.trim();
+  if(el.dataset.ref){
+    const old=el.textContent; ED.g[el.dataset.ref]=v;
+  }else if(el.dataset.tk){
+    const pre=el.dataset.pre||'';let t=v;if(pre&&t.startsWith(pre))t=t.slice(pre.length);
+    if(t)ED.n[el.dataset.tk]=t;else delete ED.n[el.dataset.tk];
+  }
+  preview();
+});
+$('pv').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.isContentEditable){e.preventDefault();e.target.blur()}});
+$('reset').onclick=()=>{ED={g:{},n:{}};preview()};
+
+/* дати для завдань без терміну здачі */
+const LS='gradesToWord.dates';
+function lsGet(){try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}}
+function lsSet(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
+function applyDates(){
+  const sv=lsGet();
+  for(const it of DATA.items){
+    if(it.orig===undefined)it.orig=it.date;
+    const v=it.orig?null:sv[it.topic];
+    it.date=it.orig||(v?new Date(v+'T00:00:00'):null);
+  }
+}
+function undatedUI(){
+  const box=$('ud'),sv=lsGet();
+  const list=DATA.items.filter(it=>!it.orig&&DATA.students.some(s=>(s.g[it.idx]||'').trim()));
+  if(!list.length){$('udsec').hidden=true;return}
+  $('udsec').hidden=false;
+  box.innerHTML=list.map(it=>`<label class="ud" title="${esc(it.topic)}"><span>${esc(it.topic)}</span><input type="date" data-k="${esc(it.topic)}" value="${sv[it.topic]||''}"></label>`).join('');
+  box.querySelectorAll('input').forEach(inp=>inp.onchange=()=>{
+    const o=lsGet();if(inp.value)o[inp.dataset.k]=inp.value;else delete o[inp.dataset.k];lsSet(o);applyDates();refresh();
+  });
+}
+
+function onText(text,fname){
+  const info=$('info');
+  try{
+    DATA=load(text);ED={g:{},n:{}};
+    const withG=DATA.students.filter(s=>DATA.items.some(it=>(s.g[it.idx]||'').trim())).length;
+    const dated=DATA.items.filter(i=>i.date).length;
+    info.className='ok';
+    info.textContent=`${fname}: студентів ${DATA.students.length} (з оцінками ${withG}), завдань ${DATA.items.length} (з датою ${dated}).`;
+    if(!$('title').value)$('title').value=fname.replace(/\.csv$/i,'').replace(/_/g,' ')+': оцінки';
+    ['bWord','bXls','bPdf'].forEach(i=>$(i).disabled=false);
+    applyDates();undatedUI();preview();
+  }catch(e){DATA=null;['bWord','bXls','bPdf'].forEach(i=>$(i).disabled=true);info.className='er';info.textContent=e.message;preview()}
+}
+function readFile(f){if(!f)return;const r=new FileReader();r.onload=()=>onText(r.result,f.name);r.readAsText(f,'utf-8')}
+const drop=$('drop');
+drop.onclick=()=>$('file').click();
+$('file').onchange=e=>readFile(e.target.files[0]);
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('on')};
+drop.ondragleave=()=>drop.classList.remove('on');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('on');readFile(e.dataTransfer.files[0])};
+$('bWord').onclick=toWord;$('bXls').onclick=toXls;$('bPdf').onclick=toPdf;
+document.querySelectorAll('.left select,.left input[type=checkbox],.left input[type=radio]').forEach(e=>e.addEventListener('change',refresh));
+['title','footer','pib'].forEach(i=>$(i).addEventListener('input',refresh));
+</script>
+</body>
+</html>
