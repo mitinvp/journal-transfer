@@ -25,7 +25,14 @@ h1 em{font-style:normal;color:var(--ac2)}
 .wrap{max-width:1280px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:22px;align-items:start}
 @media(max-width:980px){.wrap{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px 16px 12px;margin-bottom:14px;box-shadow:0 1px 0 var(--bd)}
-.card h2{display:flex;align-items:center;gap:10px;font:700 1rem Merriweather,Georgia,serif;margin:0 0 12px}
+summary{list-style:none;cursor:pointer;user-select:none}
+summary::-webkit-details-marker{display:none}
+details.card>summary h2::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg) translateY(-2px);transition:.15s}
+details.card:not([open])>summary h2::after{transform:rotate(-45deg)}
+details.card[open]>summary{margin-bottom:12px}
+details.card:not([open]){padding-bottom:16px}
+.card h2 small{font:400 .78rem Inter;color:var(--mut);margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}
+.card h2{display:flex;align-items:center;gap:10px;font:700 1rem Merriweather,Georgia,serif;margin:0}
 .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ac);color:var(--acx);font:600 .8rem Inter;display:grid;place-items:center}
 label{display:block;margin:7px 0;cursor:pointer}
 .f{display:block;font-size:.8rem;color:var(--mut);margin:10px 0 3px;font-weight:500}
@@ -49,9 +56,11 @@ input[type=text]:focus,select:focus,[contenteditable]:focus{outline:2px solid va
 .chips input{display:none}
 .ud{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:5px 0;font-size:.82rem;cursor:default}
 .ud span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ud.nog span{opacity:.5;font-style:italic}
 .ud input{border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--ink);padding:3px 6px;font:inherit}
 .per{display:flex;gap:8px}.per input{flex:1;min-width:0;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--ink);padding:7px 8px;font:inherit}
 button.chip{padding:5px 12px;border-radius:99px;font:500 .85rem Inter;border-color:var(--bd);background:var(--bg);color:var(--ink)}
+[data-m][hidden]{display:none!important}
 .right{position:sticky;top:12px}
 @media(max-width:980px){.right{position:static}}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
@@ -77,6 +86,11 @@ button.l{border:0;background:none;padding:2px 6px;text-decoration:underline;font
   .paper [contenteditable]{background:none!important}
   .paper h4,.paper tr{break-inside:avoid}.paper h4{break-after:avoid}
 }
+
+[data-tip]{position:relative}
+[data-tip]::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 4px);z-index:60;width:max-content;max-width:min(300px,84vw);padding:8px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font:400 .78rem/1.4 Inter,sans-serif;text-transform:none;letter-spacing:0;text-align:left;white-space:normal;box-shadow:0 6px 18px rgba(0,0,0,.28);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s}
+[data-tip]:hover::after,[data-tip]:has(:focus-visible)::after{opacity:1;visibility:visible;transition-delay:.3s}
+@media print{[data-tip]::after{display:none}}
 </style>
 </head>
 <body>
@@ -90,24 +104,24 @@ button.l{border:0;background:none;padding:2px 6px;text-decoration:underline;font
 <div class="wrap">
 <div class="left">
 
-<section class="card">
-<h2><span class="n">1</span>Файл CSV</h2>
+<details class="card" open id="c1">
+<summary><h2><span class="n">1</span>Файл CSV<small id="c1s"></small></h2></summary>
 <div id="drop"><b>Перетягніть CSV сюди</b>або натисніть, щоб обрати</div>
 <input id="file" type="file" accept=".csv,text/csv" hidden>
 <div id="info"></div>
 <p class="hint">Класрум → Оцінки → ⚙ → Завантажити всі оцінки як CSV.</p>
-</section>
+</details>
 
-<section class="card">
-<h2><span class="n">2</span>Вигляд</h2>
+<details class="card" open>
+<summary><h2><span class="n">2</span>Вигляд</h2></summary>
 <div class="seg">
 <label><input type="radio" name="group" value="student" checked><span><b>За студентами</b><small>таблиця «дата · тема · оцінка» на кожного</small></span></label>
 <label><input type="radio" name="group" value="topic"><span><b>За темами</b><small>таблиця «студент · оцінка» на кожне заняття</small></span></label>
 <label><input type="radio" name="group" value="matrix"><span><b>Матриця</b><small>студенти × дати, альбомна, як сторінка журналу</small></span></label>
 <label><input type="radio" name="group" value="debt"><span><b>Борги ЛР / ПР</b><small>допуск до заліку: що кожен студент ще не здав</small></span></label>
 </div>
-<span class="f">Що включити</span>
-<div class="chips">
+<span class="f" data-m="student topic matrix">Що включити</span>
+<div class="chips" data-m="student topic matrix">
 <label><input type="checkbox" id="tLec" checked>Лекції</label>
 <label><input type="checkbox" id="tLab" checked>ЛР / ПР</label>
 <label><input type="checkbox" id="tOth" checked>Інші</label>
@@ -117,39 +131,41 @@ button.l{border:0;background:none;padding:2px 6px;text-decoration:underline;font
 <div class="per"><input type="date" id="dFrom"><input type="date" id="dTo"></div>
 <div class="chips" style="margin-top:8px"><button type="button" class="chip" data-sem="1">1 семестр</button><button type="button" class="chip" data-sem="2">2 семестр</button><button type="button" class="chip" data-sem="0">Весь період</button></div>
 <p class="hint" id="perInfo">Завдання без дати в період не потрапляють, якщо вимкнено «Без дати».</p>
-<span class="f">Матриця: колонок дат на таблицю</span>
-<select id="split"><option value="0">Усі в одній</option><option value="12">12</option><option value="16" selected>16</option><option value="20">20</option></select>
+<span class="f" data-m="matrix">Матриця: колонок дат на таблицю</span>
+<select id="split" data-m="matrix"><option value="0">Усі в одній</option><option value="12">12</option><option value="16" selected>16</option><option value="20">20</option></select>
 <span class="f">Розмір шрифту</span>
 <select id="fs"><option value="18">9 pt</option><option value="20" selected>10 pt</option><option value="22">11 pt</option><option value="24">12 pt</option></select>
-</section>
+</details>
 
-<section class="card">
-<h2><span class="n">3</span>Параметри</h2>
+<details class="card" open>
+<summary><h2><span class="n">3</span>Параметри</h2></summary>
 <label><input type="checkbox" id="summary" checked>Підсумки: кількість оцінок і середня</label>
-<label><input type="checkbox" id="shortn">Короткі назви: «ЛР №5» замість повної</label>
-<label><input type="checkbox" id="merge">Об’єднати «(2п)» з основною темою</label>
-<label><input type="checkbox" id="showDate" checked>Колонка «Дата» в таблицях</label>
-<label><input type="checkbox" id="pb">Студент з нової сторінки (за студентами)</label>
-<label><input type="checkbox" id="showEmpty" checked>Студенти без оцінок — списком в кінці</label>
-<label><input type="checkbox" id="onlyDebt">Борги: лише студенти з боргами</label>
-<span class="f">Борги: вважати боргом</span>
-<select id="minG"><option value="0">лише відсутню оцінку</option><option value="3">відсутню або нижче 3</option><option value="4">відсутню або нижче 4</option></select>
+<label data-m="student topic"><input type="checkbox" id="shortn">Короткі назви: «ЛР №5» замість повної</label>
+<label data-m="student topic"><input type="checkbox" id="merge">Об’єднати «(2п)» з основною темою</label>
+<label data-m="student topic"><input type="checkbox" id="showDate" checked>Колонка «Дата» в таблицях</label>
+<label data-m="student"><input type="checkbox" id="pb">Студент з нової сторінки (за студентами)</label>
+<label data-m="matrix"><input type="checkbox" id="emptyCols">Показувати завдання без оцінок</label>
+<label data-m="student topic"><input type="checkbox" id="showEmpty" checked>Студенти без оцінок — списком в кінці</label>
+<label data-m="debt"><input type="checkbox" id="onlyDebt">Лише студенти з боргами</label>
+<span class="f" data-m="debt">Борги: вважати боргом</span>
+<select id="minG" data-m="debt"><option value="0">лише відсутню оцінку</option><option value="3">відсутню або нижче 3</option><option value="4">відсутню або нижче 4</option></select>
 <label style="margin-top:10px"><input type="checkbox" id="swap" checked>Перший стовпець CSV — ім’я (як у Класрумі)</label>
-</section>
+</details>
 
-<section class="card">
-<h2><span class="n">4</span>Оформлення</h2>
+<details class="card" open>
+<summary><h2><span class="n">4</span>Оформлення</h2></summary>
 <span class="f">Заголовок</span><input id="title" type="text">
 <span class="f">Колонтитул (дисципліна, група)</span><input id="footer" type="text" placeholder="Напр.: Комп’ютерна схемотехніка, КІ-24">
 <label style="margin-top:12px"><input type="checkbox" id="sign">Рядок підпису і дата формування</label>
 <span class="f">ПІБ у підписі</span><input id="pib" type="text" placeholder="Прізвище І. П.">
-</section>
+</details>
 
-<section class="card" id="udsec" hidden>
-<h2><span class="n">+</span>Дати без терміну здачі</h2>
-<p class="hint">У CSV є лише термін здачі, дати видачі немає. Вкажіть дату вручну, вона запам’ятається в цьому браузері.</p>
-<div id="ud"></div>
-</section>
+<details class="card" open id="udsec" hidden>
+<summary><h2><span class="n">+</span>Дати занять</h2></summary>
+<p class="hint">Дати з Класруму — це терміни здачі, а не дні занять. Змініть їх тут або прямо в перегляді (клік по даті в таблиці). Змінені дати запам’ятовуються в цьому браузері для цього файлу.</p>
+<details><summary class="hint" style="cursor:pointer">Показати список дат (усі завдання; без оцінок — блідим)</summary><div id="ud"></div>
+<button type="button" class="l" id="resetDates">повернути терміни з Класруму</button></details>
+</details>
 
 </div>
 
@@ -274,6 +290,7 @@ function debts(B){
   return{used,unused,rows};
 }
 const avg=a=>a.length?f2(a.reduce((x,y)=>x+y,0)/a.length):'—';
+const dateCell=it=>({t:fmt(it.date),dk:it.idx,ed:it.manual});
 const gcell=r=>({t:r.v,ref:r.ref,ed:r.ref&&(r.ref in ED.g)});
 
 function model(){
@@ -289,7 +306,7 @@ function model(){
       const nums=rows.flatMap(r=>r.nums);
       M.blocks.push({h:st.n,pb:$('pb').checked&&!first,w:W,boldFrom:W.length-1,
         head:showDate?['Дата','Тема','Оцінка']:['Тема','Оцінка'],al:showDate?'llc':'lc',
-        rows:rows.map(r=>{const t={t:r.lab,tk:r.it.idx,ed:r.it.idx in ED.n};return showDate?[fmt(r.it.date),t,gcell(r)]:[t,gcell(r)]}),
+        rows:rows.map(r=>{const t={t:r.lab,tk:r.it.idx,ed:r.it.idx in ED.n};return showDate?[dateCell(r.it),t,gcell(r)]:[t,gcell(r)]}),
         foot:sm?[showDate?['','Оцінок: '+rows.length+(nums.length<rows.length?' (числових '+nums.length+')':'')+'. Середня',avg(nums)]:['Оцінок: '+rows.length+'. Середня',avg(nums)]]:null});
       first=false;
     }
@@ -325,7 +342,7 @@ function model(){
       (D.unused.length?'Не враховано, бо ще ні в кого немає оцінки: '+D.unused.map(g=>g.n).join(', ')+'.':'');
     if(!rows.length)M.nGrades=0;
   }else{
-    const its=B.items.filter(it=>B.studs.some(st=>B.raw(st.si,it)));
+    const its=$('emptyCols').checked?B.items:B.items.filter(it=>B.studs.some(st=>B.raw(st.si,it)));
     const P=+$('split').value||its.length||1;
     const nameW=2600,nW=420,xW=sm?1500:0;
     const cw=Math.max(520,Math.floor((total-nameW-nW-xW)/Math.min(P,Math.max(its.length,1))));
@@ -333,7 +350,7 @@ function model(){
     const parts=[];for(let i=0;i<its.length;i+=P)parts.push(its.slice(i,i+P));
     parts.forEach((part,pi)=>{
       const lastP=pi===parts.length-1;
-      const head=['№','Студент',...part.map(it=>fmtS(it.date))],head2=['','',...part.map(it=>short(it.topic))];
+      const head=['№','Студент',...part.map(it=>({t:fmtS(it.date),dk:it.idx,ed:it.manual}))],head2=['','',...part.map(it=>short(it.topic))];
       let w=[nW,nameW,...part.map(()=>cw)],al='cl'+'c'.repeat(part.length);
       if(sm&&lastP){head.push('К-сть','Сер.');head2.push('','');w.push(xW/2,xW/2);al+='cc'}
       M.blocks.push({h:parts.length>1?`Частина ${pi+1} з ${parts.length}`:null,pb:pi>0,w,boldFrom:2,sz,head,head2,al,
@@ -349,6 +366,10 @@ function model(){
   }
   if($('showEmpty').checked&&g!=='matrix'&&g!=='debt')
     M.empty=B.studs.filter(st=>!B.items.some(it=>B.raw(st.si,it))).map(s=>s.n);
+  if(g!=='debt'&&(g==='matrix'||showDate)){
+    const any=DATA.items.some(it=>it.manual);
+    M.legend=(M.legend?M.legend+' ':'')+'Дати — терміни здачі завдань у Класруму'+(any?' (частину змінено вручну на дати занять).':'.');
+  }
   return M;
 }
 
@@ -441,12 +462,14 @@ function toPdf(){
   window.print();
 }
 
+function applyMode(){const g=grp();document.querySelectorAll('[data-m]').forEach(e=>e.hidden=!e.dataset.m.split(' ').includes(g))}
 function preview(){
+  applyMode();
   const box=$('pv');if(!DATA){box.innerHTML='';return}
   const M=model();
   $('pg').textContent=`@page{size:A4 ${M.g==='matrix'?'landscape':'portrait'};margin:12mm}`;
   const ne=Object.keys(ED.g).length+Object.keys(ED.n).length;
-  $('reset').hidden=!ne;$('edinfo').textContent=ne?`Правок: ${ne}`:'Клітинки в перегляді можна правити: оцінки (порожньо — прибрати) та назви тем.';
+  $('reset').hidden=!ne;$('edinfo').textContent=ne?`Правок: ${ne}`:'Клітинки в перегляді можна правити: оцінки (порожньо — прибрати), дати занять (дд.мм) і назви тем.';
   if(!M.nGrades){box.innerHTML='<p class="er">За обраними фільтрами немає жодної оцінки.</p>';return}
   let h=`<h3>${esc(M.title)}</h3>`;
   for(const b of M.blocks){
@@ -454,8 +477,8 @@ function preview(){
     const cellH=(c,i,th)=>{
       const o=c&&typeof c==='object'?c:{t:c};
       const cl=(b.al[i]==='c'?'c':'')+(!th&&i>=b.boldFrom?' b':'')+(o.ed?' ed':'');
-      const ce=!th&&(o.ref||o.tk!=null);
-      return`<${th?'th':'td'} class="${cl}"${ce?` contenteditable="true" spellcheck="false"${o.ref?` data-ref="${o.ref}"`:` data-tk="${o.tk}"`}`:''}>${esc(o.t??'')}</${th?'th':'td'}>`;
+      const ce=(!th&&(o.ref||o.tk!=null))||o.dk!=null;
+      return`<${th?'th':'td'} class="${cl}"${ce?` contenteditable="true" spellcheck="false"${o.dk!=null?` data-dk="${o.dk}"`:o.ref?` data-ref="${o.ref}"`:` data-tk="${o.tk}"`}`:''}>${esc(o.t??'')}</${th?'th':'td'}>`;
     };
     const tr=(r,th)=>'<tr>'+r.map((c,i)=>cellH(c,i,th)).join('')+'</tr>';
     const foot=(b.foot||[]).map(f=>`<tr class="ft"><td colspan="${f.length-1}" style="text-align:right">${esc(f[f.length-2])}</td><td class="c">${esc(f[f.length-1])}</td></tr>`).join('');
@@ -473,8 +496,16 @@ let pt;const refresh=()=>{clearTimeout(pt);pt=setTimeout(preview,120)};
 $('pv').addEventListener('focusout',e=>{
   const el=e.target;if(!el.isContentEditable)return;
   const v=el.textContent.trim();
-  if(el.dataset.ref){
-    const old=el.textContent; ED.g[el.dataset.ref]=v;
+  if(el.dataset.dk){
+    const it=DATA.items.find(x=>x.idx==el.dataset.dk);
+    const m=v.match(/^(\d{1,2})[.\/-](\d{1,2})(?:[.\/-](\d{2,4}))?$/);
+    if(m&&it){
+      const y=m[3]?(+m[3]<100?2000+ +m[3]:+m[3]):(it.date||it.orig||new Date()).getFullYear();
+      const d=new Date(y,+m[2]-1,+m[1]);
+      if(d.getMonth()===+m[2]-1){setDate(it,isoOf(d));datesUI()}
+    }
+  }else if(el.dataset.ref){
+    ED.g[el.dataset.ref]=v;
   }else if(el.dataset.tk){
     const pre=el.dataset.pre||'';let t=v;if(pre&&t.startsWith(pre))t=t.slice(pre.length);
     if(t)ED.n[el.dataset.tk]=t;else delete ED.n[el.dataset.tk];
@@ -486,38 +517,50 @@ $('reset').onclick=()=>{ED={g:{},n:{}};preview()};
 
 /* дати для завдань без терміну здачі */
 const LS='gradesToWord.dates';
-function lsGet(){try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}}
-function lsSet(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
+let MEM=null;
+function lsGet(){if(MEM)return MEM;try{MEM=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){MEM={}}return MEM}
+function lsSet(o){MEM=o;try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
+const dkey=it=>(DATA.fname||'')+'|'+it.topic;
+const isoOf=d=>d?d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'):'';
 function applyDates(){
   const sv=lsGet();
   for(const it of DATA.items){
     if(it.orig===undefined)it.orig=it.date;
-    const v=it.orig?null:sv[it.topic];
-    it.date=it.orig||(v?new Date(v+'T00:00:00'):null);
+    const v=sv[dkey(it)];it.manual=!!v;it.date=v?new Date(v+'T00:00:00'):it.orig;
   }
 }
-function undatedUI(){
-  const box=$('ud'),sv=lsGet();
-  const list=DATA.items.filter(it=>!it.orig&&DATA.students.some(s=>(s.g[it.idx]||'').trim()));
-  if(!list.length){$('udsec').hidden=true;return}
-  $('udsec').hidden=false;
-  box.innerHTML=list.map(it=>`<label class="ud" title="${esc(it.topic)}"><span>${esc(it.topic)}</span><input type="date" data-k="${esc(it.topic)}" value="${sv[it.topic]||''}"></label>`).join('');
+function setDate(it,iso){
+  const o=lsGet();
+  if(!iso||iso===isoOf(it.orig))delete o[dkey(it)];else o[dkey(it)]=iso;
+  lsSet(o);applyDates();
+}
+function datesUI(){
+  const box=$('ud');
+  const has=it=>DATA.students.some(s=>(s.g[it.idx]||'').trim());
+  const list=DATA.items.slice()
+    .sort((a,b)=>(a.orig?0:1)-(b.orig?0:1)||(a.orig&&b.orig?a.orig-b.orig:0)||a.idx-b.idx);
+  $('udsec').hidden=!list.length;
+  box.innerHTML=list.map(it=>`<label class="ud${has(it)?'':' nog'}" title="${esc(it.topic)}${has(it)?'':' (без жодної оцінки)'}"><span>${esc(it.topic)}</span><input type="date" data-i="${it.idx}" value="${isoOf(it.date)}"></label>`).join('');
   box.querySelectorAll('input').forEach(inp=>inp.onchange=()=>{
-    const o=lsGet();if(inp.value)o[inp.dataset.k]=inp.value;else delete o[inp.dataset.k];lsSet(o);applyDates();refresh();
+    setDate(DATA.items.find(x=>x.idx==inp.dataset.i),inp.value);refresh();
   });
 }
+$('resetDates').onclick=()=>{
+  if(!DATA)return;const o=lsGet();DATA.items.forEach(it=>delete o[dkey(it)]);lsSet(o);applyDates();datesUI();preview();
+};
 
 function onText(text,fname){
   const info=$('info');
   try{
-    DATA=load(text);ED={g:{},n:{}};
+    DATA=load(text);DATA.fname=fname;ED={g:{},n:{}};
     const withG=DATA.students.filter(s=>DATA.items.some(it=>(s.g[it.idx]||'').trim())).length;
     const dated=DATA.items.filter(i=>i.date).length;
     info.className='ok';
     info.textContent=`${fname}: студентів ${DATA.students.length} (з оцінками ${withG}), завдань ${DATA.items.length} (з датою ${dated}).`;
     if(!$('title').value)$('title').value=fname.replace(/\.csv$/i,'').replace(/_/g,' ')+': оцінки';
     ['bWord','bXls','bPdf'].forEach(i=>$(i).disabled=false);
-    applyDates();undatedUI();preview();
+    $('c1s').textContent=fname;$('c1').open=false;
+    applyDates();datesUI();preview();
   }catch(e){DATA=null;['bWord','bXls','bPdf'].forEach(i=>$(i).disabled=true);info.className='er';info.textContent=e.message;preview()}
 }
 function readFile(f){if(!f)return;const r=new FileReader();r.onload=()=>onText(r.result,f.name);r.readAsText(f,'utf-8')}
@@ -531,7 +574,61 @@ document.querySelectorAll('[data-sem]').forEach(b=>b.onclick=()=>setSem(+b.datas
 $('dFrom').addEventListener('change',refresh);$('dTo').addEventListener('change',refresh);
 $('bWord').onclick=toWord;$('bXls').onclick=toXls;$('bPdf').onclick=toPdf;
 document.querySelectorAll('.left select,.left input[type=checkbox],.left input[type=radio]').forEach(e=>e.addEventListener('change',refresh));
+document.querySelectorAll('[name=group]').forEach(r=>r.addEventListener('change',applyMode));applyMode();
 ['title','footer','pib'].forEach(i=>$(i).addEventListener('input',refresh));
+
+/* підказки до пунктів меню */
+(function(){
+  const T={
+    drop:'Перетягніть сюди CSV або натисніть. У Класруму: Оцінки → ⚙ → «Завантажити всі оцінки як CSV». Файл обробляється лише у вашому браузері й нікуди не надсилається.',
+    student:'Окрема таблиця для кожного студента: дата, тема, оцінка. Зручно, коли переносите оцінки в журнал по прізвищах.',
+    topic:'Окрема таблиця для кожного заняття з оцінками всіх студентів. Зручно, коли заповнюєте журнал по датах.',
+    matrix:'Одна таблиця «студенти × дати» (альбомна). Найближча до сторінки паперового журналу; за потреби ділиться на частини.',
+    debt:'Лише ЛР/ПР: хто що ще не здав. Для допуску до заліку або іспиту, з висновком «Допуск» або «Борг».',
+    tLec:'Включати лекційні завдання (назва починається з «Лекція»).',
+    tLab:'Включати лабораторні та практичні роботи (ЛР, ПР).',
+    tOth:'Включати всі інші завдання, які не є лекціями чи ЛР/ПР.',
+    undated:'Завдання без терміну здачі. Якщо вимкнути, їх не буде в таблицях. Дату можна вказати вручну в блоці «Дати занять».',
+    per:'Показати лише завдання з датою в цьому діапазоні, наприклад один семестр. Якщо ви змінили дати на дати занять, фільтр працює за ними.',
+    sem1:'Період 1 семестру: 01.09 — 31.01 (навчальний рік визначається за датами у файлі). Межі можна змінити вручну.',
+    sem2:'Період 2 семестру: 01.02 — 30.06 (навчальний рік визначається за датами у файлі). Межі можна змінити вручну.',
+    sem0:'Прибрати обмеження за датою й показати весь період.',
+    split:'Матриця: найбільше колонок з датами в одній таблиці. Якщо дат більше, таблиця ділиться на частини, щоб клітинки не були вузькими.',
+    fs:'Розмір шрифту у Word-файлі. Менший вміщує більше, більший легше читати.',
+    summary:'Додає підсумок «Оцінок: n. Середня» (в матриці колонки «К-сть» і «Сер.»). Середня рахується лише з числових оцінок.',
+    shortn:'Скорочує довгі назви ЛР/ПР до «ЛР №5». Корисно для вузьких колонок і компактних таблиць.',
+    merge:'Об’єднує роботу та її версію «(2п)» (друга підгрупа) в один рядок. Якщо оцінки є в обох, вони показуються через «/».',
+    showDate:'Показувати колонку з датою в таблицях за студентами та за темами.',
+    pb:'У режимі «За студентами» кожен студент починається з нової сторінки, зручно роздавати окремі аркуші.',
+    emptyCols:'У матриці лишає колонки завдань, за які ще немає жодної оцінки (наприклад, лекції для ознайомлення), щоб були видні всі дати занять.',
+    showEmpty:'Наприкінці виводить список студентів, у яких немає жодної оцінки за обраний період.',
+    onlyDebt:'У режимі «Борги» залишає лише студентів, які мають борги.',
+    minG:'Коли робота вважається боргом: лише якщо немає оцінки, або також якщо оцінка нижча за вказану.',
+    swap:'У CSV з Класруму перший стовпець — ім’я, другий — прізвище. Вимкніть, якщо у вашому файлі навпаки.',
+    title:'Заголовок документа й назва файлу.',
+    footer:'Текст у нижньому колонтитулі Word-файлу, наприклад дисципліна й група.',
+    sign:'Додає наприкінці рядок для підпису викладача й дату формування документа.',
+    pib:'Прізвище та ініціали, які друкуються біля рядка підпису.',
+    bWord:'Завантажити таблиці як Word (.docx) у тому вигляді, який бачите в перегляді.',
+    bXls:'Завантажити Excel: аркуш «Матриця» з формулами, «Список» і «Борги». Не залежить від обраного вигляду.',
+    bPdf:'Відкриває друк браузера з переглядом: оберіть «Зберегти як PDF» або принтер.',
+    reset:'Скасувати ручні правки оцінок і назв тем у перегляді (дати занять не змінюються).',
+    resetDates:'Повернути терміни здачі з Класруму замість дат, введених вручну.'
+  };
+  const tip=(el,t)=>{if(el)el.setAttribute('data-tip',t)};
+  const host=id=>{const e=$(id);if(!e)return null;
+    if(e.type==='checkbox')return e.closest('label');
+    if(e.tagName==='BUTTON'||e.id==='drop')return e;
+    const p=e.previousElementSibling;return p&&p.classList.contains('f')?p:e.parentElement};
+  for(const id of Object.keys(T)){
+    if(['student','topic','matrix','debt'].includes(id))tip(document.querySelector(`[name=group][value=${id}]`).closest('label'),T[id]);
+    else if(/^sem\d$/.test(id))tip(document.querySelector(`[data-sem="${id.slice(3)}"]`),T[id]);
+    else if(id==='per')tip($('dFrom').parentElement,T[id]);
+    else tip(host(id),T[id]);
+  }
+  const H=['Завантаження CSV з Класруму. Після завантаження блок згортається.','Як згрупувати оцінки, які типи завдань і який період показати.','Додаткові параметри таблиць: підсумки, назви, об’єднання, борги.','Заголовок, колонтитул і підпис для друку.','Дати занять замість термінів здачі з Класруму.'];
+  document.querySelectorAll('.left>details>summary').forEach((e,i)=>tip(e,H[i]));
+})();
 </script>
 </body>
 </html>
