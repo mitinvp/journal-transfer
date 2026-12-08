@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Журнал оцінок: Класрум → Word</title>
+<title>Журнал-Перенос: оцінки з Класруму в паперовий журнал</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
@@ -17,6 +17,10 @@ header{padding:34px 20px 28px;border-bottom:1px solid var(--bd);background-color
 header div{max-width:1280px;margin:0 auto}
 h1{font:900 clamp(1.5rem,3.4vw,2.2rem)/1.15 Merriweather,Georgia,serif;margin:0 0 8px;letter-spacing:-.01em}
 h1 em{font-style:normal;color:var(--ac2)}
+.eye{margin:0 0 10px;font:600 .78rem Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
+.eye span{color:var(--ac2);margin:0 4px}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:14px 0 0}
+.tags li{border:1px solid var(--bd);border-radius:99px;padding:3px 12px;font-size:.8rem;background:var(--card);color:var(--mut)}
 .sub{margin:0;color:var(--mut);max-width:640px}
 .wrap{max-width:1280px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:22px;align-items:start}
 @media(max-width:980px){.wrap{grid-template-columns:1fr}}
@@ -46,6 +50,8 @@ input[type=text]:focus,select:focus,[contenteditable]:focus{outline:2px solid va
 .ud{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:5px 0;font-size:.82rem;cursor:default}
 .ud span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ud input{border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--ink);padding:3px 6px;font:inherit}
+.per{display:flex;gap:8px}.per input{flex:1;min-width:0;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--ink);padding:7px 8px;font:inherit}
+button.chip{padding:5px 12px;border-radius:99px;font:500 .85rem Inter;border-color:var(--bd);background:var(--bg);color:var(--ink)}
 .right{position:sticky;top:12px}
 @media(max-width:980px){.right{position:static}}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
@@ -75,8 +81,10 @@ button.l{border:0;background:none;padding:2px 6px;text-decoration:underline;font
 </head>
 <body>
 <header><div>
-<h1>Журнал оцінок: <em>Класрум → Word</em></h1>
-<p class="sub">Завантажте CSV з Класруму, оберіть вигляд, відредагуйте за потреби й отримайте Word, Excel або PDF для переносу в паперовий журнал. Дані обробляються лише у вашому браузері.</p>
+<p class="eye">Google Classroom <span>→</span> паперовий журнал</p>
+<h1>Журнал<em>-Перенос</em></h1>
+<p class="sub">Оцінки за семестр, допуск і борги з лабораторних та практичних, готові таблиці для переносу в журнал.</p>
+<ul class="tags"><li>Word</li><li>Excel</li><li>PDF</li><li>Борги ЛР/ПР</li><li>Дані лишаються у вашому браузері</li></ul>
 </div></header>
 
 <div class="wrap">
@@ -105,6 +113,10 @@ button.l{border:0;background:none;padding:2px 6px;text-decoration:underline;font
 <label><input type="checkbox" id="tOth" checked>Інші</label>
 <label><input type="checkbox" id="undated" checked>Без дати</label>
 </div>
+<span class="f">Період (семестр): від і до</span>
+<div class="per"><input type="date" id="dFrom"><input type="date" id="dTo"></div>
+<div class="chips" style="margin-top:8px"><button type="button" class="chip" data-sem="1">1 семестр</button><button type="button" class="chip" data-sem="2">2 семестр</button><button type="button" class="chip" data-sem="0">Весь період</button></div>
+<p class="hint" id="perInfo">Завдання без дати в період не потрапляють, якщо вимкнено «Без дати».</p>
 <span class="f">Матриця: колонок дат на таблицю</span>
 <select id="split"><option value="0">Усі в одній</option><option value="12">12</option><option value="16" selected>16</option><option value="20">20</option></select>
 <span class="f">Розмір шрифту</span>
@@ -207,13 +219,26 @@ function label(it){
 }
 const base=t=>t.replace(/\s*\(2п\)\s*$/,'').trim();
 
+function period(){
+  const f=$('dFrom').value,t=$('dTo').value;
+  return{from:f?new Date(f+'T00:00:00'):null,to:t?new Date(t+'T23:59:59'):null};
+}
+const inPeriod=it=>{if(!it.date)return true;const p=period();return!((p.from&&it.date<p.from)||(p.to&&it.date>p.to))};
+function setSem(n){
+  if(!DATA)return;
+  const ds=DATA.items.map(i=>i.date).filter(Boolean);
+  const ref=ds.length?new Date(Math.max(...ds)):new Date();
+  const y=ref.getMonth()+1>=9?ref.getFullYear():ref.getFullYear()-1;
+  const v={1:[y+'-09-01',(y+1)+'-01-31'],2:[(y+1)+'-02-01',(y+1)+'-06-30'],0:['','']}[n];
+  $('dFrom').value=v[0];$('dTo').value=v[1];preview();
+}
 function build(){
   const swap=$('swap').checked;
   const ok=it=>{const k=kind(it.topic);
     if(k==='lec'&&!$('tLec').checked)return false;
     if(k==='lab'&&!$('tLab').checked)return false;
     if(k==='oth'&&!$('tOth').checked)return false;
-    if(!it.date&&!$('undated').checked)return false;return true};
+    if(!it.date&&!$('undated').checked)return false;return inPeriod(it)};
   const items=DATA.items.filter(ok);
   items.sort((x,y)=>(x.date?0:1)-(y.date?0:1)||(x.date&&y.date?x.date-y.date:0)||x.idx-y.idx);
   const raw=(si,it)=>{
@@ -236,7 +261,7 @@ function build(){
   return{items,studs,rowsFor,raw};
 }
 function debts(B){
-  const L=DATA.items.filter(it=>kind(it.topic)==='lab'),min=+$('minG').value;
+  const L=DATA.items.filter(it=>kind(it.topic)==='lab'&&inPeriod(it)),min=+$('minG').value;
   const key=it=>{const m=it.topic.match(/^(ЛР|ПР)\s*№?\s*(\d+)/i);return m?{k:m[1].toUpperCase()+m[2],n:m[1].toUpperCase()+' №'+m[2],o:(m[1].toUpperCase()==='ЛР'?0:1)*1000+ +m[2]}:{k:base(it.topic),n:base(it.topic),o:5000}};
   const G=new Map();
   for(const it of L){const k=key(it);if(!G.has(k.k))G.set(k.k,{...k,idxs:[]});G.get(k.k).idxs.push(it)}
@@ -295,7 +320,7 @@ function model(){
     M.blocks.push({h:null,w:W,boldFrom:4,head:['№','Студент','Здано','Борги (не здано)','Висновок'],al:'clclc',
       rows:rows.map((r,i)=>[i+1,r.n,r.done+'/'+r.total,r.miss.length?r.miss.join(', '):'—',r.miss.length?'Борг: '+r.miss.length:'Допуск']),
       foot:sm?[['','','','Студентів з боргами',bad+' з '+nAll]]:null});
-    M.legend='Враховано ЛР/ПР ('+D.used.length+'): '+D.used.map(g=>g.n).join(', ')+'. Робота та її версія «(2п)» вважаються однією. '+
+    M.legend=(period().from||period().to?'Період: '+(period().from?fmt(period().from):'…')+' — '+(period().to?fmt(period().to):'…')+'. Завдання без дати враховано завжди. ':'')+'Враховано ЛР/ПР ('+D.used.length+'): '+D.used.map(g=>g.n).join(', ')+'. Робота та її версія «(2п)» вважаються однією. '+
       ($('minG').value!=='0'?'Борг — немає оцінки або вона нижче '+$('minG').value+'. ':'Борг — немає оцінки. ')+
       (D.unused.length?'Не враховано, бо ще ні в кого немає оцінки: '+D.unused.map(g=>g.n).join(', ')+'.':'');
     if(!rows.length)M.nGrades=0;
@@ -502,6 +527,8 @@ $('file').onchange=e=>readFile(e.target.files[0]);
 drop.ondragover=e=>{e.preventDefault();drop.classList.add('on')};
 drop.ondragleave=()=>drop.classList.remove('on');
 drop.ondrop=e=>{e.preventDefault();drop.classList.remove('on');readFile(e.dataTransfer.files[0])};
+document.querySelectorAll('[data-sem]').forEach(b=>b.onclick=()=>setSem(+b.dataset.sem));
+$('dFrom').addEventListener('change',refresh);$('dTo').addEventListener('change',refresh);
 $('bWord').onclick=toWord;$('bXls').onclick=toXls;$('bPdf').onclick=toPdf;
 document.querySelectorAll('.left select,.left input[type=checkbox],.left input[type=radio]').forEach(e=>e.addEventListener('change',refresh));
 ['title','footer','pib'].forEach(i=>$(i).addEventListener('input',refresh));
